@@ -9,7 +9,7 @@ permissions:
   contents: read
  
 jobs:
-snyk:
+  snyk:
     runs-on: ubuntu-latest
     steps:
       - name: Get the code
