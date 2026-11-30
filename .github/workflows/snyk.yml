@@ -27,7 +27,7 @@ jobs:
  
       - name: Scan dependencies
         continue-on-error: true
-        run: snyk test --severity-threshold=high
+        run: snyk test --severity-threshold=high -d
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
  
