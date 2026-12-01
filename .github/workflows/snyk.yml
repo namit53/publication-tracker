@@ -27,7 +27,7 @@ jobs:
  
       - name: Scan dependencies
         continue-on-error: true
-        run: snyk test --severity-threshold=high -d
+        run: snyk test --org=0c00d2a3-2ced-4119-a63b-64590a7b556c --severity-threshold=high -d
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
  
@@ -36,6 +36,6 @@ jobs:
  
       - name: Scan Docker image
         continue-on-error: true
-        run: snyk container test publication-tracker --file=Dockerfile --severity-threshold=high
+        run: snyk container test publication-tracker --file=Dockerfile --org=0c00d2a3-2ced-4119-a63b-64590a7b556c --severity-threshold=high
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
