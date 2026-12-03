@@ -4,9 +4,15 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+      SNYK_ORG: ${{ vars.SNYK_ORG }}
     steps:
       - name: Get the code
         uses: actions/checkout@v4
@@ -24,9 +30,27 @@ jobs:
       - name: Run tests
         run: ./mvnw -B test
 
+      - name: Install Snyk CLI
+        if: (github.event_name == 'pull_request' || github.ref == 'refs/heads/main') && env.SNYK_TOKEN != ''
+        uses: snyk/actions/setup@master
+
+      - name: Scan dependencies
+        if: (github.event_name == 'pull_request' || github.ref == 'refs/heads/main') && env.SNYK_TOKEN != ''
+        # Advisory until unpatchable transitive/base-image CVEs are ignored or fixed
+        continue-on-error: true
+        run: |
+          if [ -n "$SNYK_ORG" ]; then
+            snyk test --org="$SNYK_ORG" --severity-threshold=high
+          else
+            snyk test --severity-threshold=high
+          fi
+
   docker:
     runs-on: ubuntu-latest
     needs: test
+    env:
+      SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+      SNYK_ORG: ${{ vars.SNYK_ORG }}
     steps:
       - name: Get the code
         uses: actions/checkout@v4
@@ -34,4 +58,17 @@ jobs:
       - name: Build Docker image
         run: docker build -t publication-tracker .
 
-        
+      - name: Install Snyk CLI
+        if: (github.event_name == 'pull_request' || github.ref == 'refs/heads/main') && env.SNYK_TOKEN != ''
+        uses: snyk/actions/setup@master
+
+      - name: Scan Docker image
+        if: (github.event_name == 'pull_request' || github.ref == 'refs/heads/main') && env.SNYK_TOKEN != ''
+        # Advisory until unpatchable transitive/base-image CVEs are ignored or fixed
+        continue-on-error: true
+        run: |
+          if [ -n "$SNYK_ORG" ]; then
+            snyk container test publication-tracker --file=Dockerfile --org="$SNYK_ORG" --severity-threshold=high
+          else
+            snyk container test publication-tracker --file=Dockerfile --severity-threshold=high
+          fi

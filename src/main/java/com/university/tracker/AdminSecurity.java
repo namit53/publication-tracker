@@ -35,7 +35,7 @@ public class AdminSecurity {
         return http.authorizeHttpRequests(auth -> auth
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         .requestMatchers(HttpMethod.GET, "/", "/publications", "/publications/{id:[0-9]+}",
-                                "/css/**", "/js/**", "/images/**", "/webjars/**", "/favicon.ico").permitAll()
+                                "/about.html", "/css/**", "/js/**", "/images/**", "/webjars/**", "/favicon.ico").permitAll()
                         .anyRequest().hasRole("ADMIN"))
                 .formLogin(login -> login.loginPage("/admin/login").defaultSuccessUrl("/admin", true).permitAll())
                 .logout(logout -> logout.logoutSuccessUrl("/publications"))
