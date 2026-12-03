@@ -36,13 +36,32 @@ The PostgreSQL database must already exist. JPA is configured with
 `spring.jpa.hibernate.ddl-auto=update`, so the application's tables are created
 or updated from the entity model at startup.
 
-## OpenAlex import
+## Admin access
 
-With the application running, trigger an import of UPES publications with:
+Public users can browse `/publications`, `/publications/{id}`, and `/about.html`.
+Administrative actions (adding or editing publications, managing departments, and
+importing from OpenAlex at `/admin`) require signing in at `/admin/login` with
+credentials configured via environment variables:
 
 ```bash
-curl -X POST http://localhost:8080/publications/import
+export ADMIN_USERNAME=your_admin_user
+export ADMIN_PASSWORD=your_admin_password
 ```
+
+On Windows PowerShell:
+
+```powershell
+$env:ADMIN_USERNAME = "your_admin_user"
+$env:ADMIN_PASSWORD = "your_admin_password"
+```
+
+If either variable is blank or unset, no admin user is registered.
+
+## OpenAlex import
+
+With the application running and signed in as an admin at `/admin`, use the
+**Import from OpenAlex** button (or send an authenticated, CSRF-protected
+`POST` request to `/admin/import` or `/publications/import`).
 
 The importer uses institution `I5847235` and retrieves up to 100 works per page.
 The interactive import defaults to one page so it completes quickly with the

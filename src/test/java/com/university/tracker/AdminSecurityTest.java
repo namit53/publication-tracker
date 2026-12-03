@@ -35,8 +35,11 @@ class AdminSecurityTest {
     void anonymousBrowsingAndRestrictedActions() throws Exception {
         long id = publications.findAll().getFirst().getId();
         mvc.perform(get("/publications")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("href=\"/about.html\"")))
                 .andExpect(content().string(not(containsString("Admin login"))))
                 .andExpect(content().string(not(containsString("href=\"/publications/new\""))));
+        mvc.perform(get("/about.html")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("About Publication Tracker")));
         mvc.perform(get("/publications/" + id)).andExpect(status().isOk());
         mvc.perform(get("/admin")).andExpect(redirectedUrl("/admin/login"));
         mvc.perform(get("/publications/new")).andExpect(redirectedUrl("/admin/login"));
