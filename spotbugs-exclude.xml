@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FindBugsFilter>
+    <!-- Spring constructor-injected @Service bean in controller is intentionally shared -->
+    <Match>
+        <Class name="com.university.tracker.PublicationController"/>
+        <Bug pattern="EI_EXPOSE_REP2"/>
+    </Match>
+</FindBugsFilter>

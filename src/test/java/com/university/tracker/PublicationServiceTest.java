@@ -34,4 +34,13 @@ class PublicationServiceTest {
         List<Publication> result = service.search("zed unique", null, null);
         assertEquals(1, result.size());
     }
+
+    @Test
+    void statisticsAggregatesCountsWithoutLoadingEntities() {
+        PublicationService.DashboardStatistics stats = service.statistics();
+        assertTrue(stats.publications() >= 3);
+        assertTrue(stats.researchers() >= 5);
+        assertTrue(stats.citations() >= 25);
+        assertTrue(stats.journals() >= 3);
+    }
 }

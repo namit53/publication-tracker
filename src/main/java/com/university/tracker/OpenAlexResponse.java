@@ -1,9 +1,19 @@
 package com.university.tracker;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 public record OpenAlexResponse(OpenAlexMeta meta, List<OpenAlexWork> results) {
+    public OpenAlexResponse {
+        results = results == null ? List.of() : Collections.unmodifiableList(new ArrayList<>(results));
+    }
+
+    @Override
+    public List<OpenAlexWork> results() {
+        return Collections.unmodifiableList(results);
+    }
 }
 
 record OpenAlexMeta(int count, int page, @JsonProperty("per_page") int perPage) {
