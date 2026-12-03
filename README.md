@@ -77,3 +77,9 @@ queries work without a key, but `OPENALEX_API_KEY` is recommended for repeated
 or multi-page imports; never commit the key. The institution, base URL, page
 size, and page limit can be overridden with `OPENALEX_INSTITUTION_ID`,
 `OPENALEX_BASE_URL`, `OPENALEX_PER_PAGE`, and `OPENALEX_MAX_PAGES`.
+
+## Security & Performance Evaluation
+
+See [docs/security-and-performance-report.md](docs/security-and-performance-report.md)
+for SAST (SpotBugs + FindSecBugs), SCA (Snyk), container scanning, and runtime
+benchmark results.

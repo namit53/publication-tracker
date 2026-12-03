@@ -11,11 +11,12 @@ class PublicationDashboardTest {
     @Test
     void statisticsAreDerivedFromStoredPublications() {
         PublicationRepository repository = org.mockito.Mockito.mock(PublicationRepository.class);
-        when(repository.findAll()).thenReturn(List.of(
-                new Publication("Paper one", "Ada Author, Ben Researcher", "Engineering",
-                        2024, "10.1/one", "Research Journal", 5),
-                new Publication("Paper two", "Ada Author", "Science",
-                        2023, null, "Research Journal", 7)));
+        when(repository.count()).thenReturn(2L);
+        when(repository.sumCitations()).thenReturn(12L);
+        when(repository.countDistinctJournals()).thenReturn(1L);
+        when(repository.findAllNonBlankAuthors()).thenReturn(List.of(
+                "Ada Author, Ben Researcher",
+                "Ada Author"));
 
         PublicationService service = new PublicationService(repository,
                 org.mockito.Mockito.mock(OpenAlexClient.class));

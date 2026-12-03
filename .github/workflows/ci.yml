@@ -30,14 +30,15 @@ jobs:
       - name: Run tests
         run: ./mvnw -B test
 
+      - name: Run static analysis
+        run: ./mvnw -B spotbugs:check
+
       - name: Install Snyk CLI
         if: (github.event_name == 'pull_request' || github.ref == 'refs/heads/main') && env.SNYK_TOKEN != ''
         uses: snyk/actions/setup@master
 
       - name: Scan dependencies
         if: (github.event_name == 'pull_request' || github.ref == 'refs/heads/main') && env.SNYK_TOKEN != ''
-        # Advisory until unpatchable transitive/base-image CVEs are ignored or fixed
-        continue-on-error: true
         run: |
           if [ -n "$SNYK_ORG" ]; then
             snyk test --org="$SNYK_ORG" --severity-threshold=high

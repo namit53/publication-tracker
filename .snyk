@@ -1,0 +1,12 @@
+# Snyk (https://snyk.io) policy file, patches or ignores known vulnerabilities.
+version: v1.25.1
+# ignores vulnerabilities until expiry date; change duration by modifying expiry date
+ignore:
+  SNYK-JAVA-ORGGLASSFISHJAXB-20883142:
+    - '*':
+        reason: >-
+          Not exploitable: app parses no untrusted XML; transitive Hibernate
+          dependency awaiting upstream Maven Central release.
+        expires: 2027-01-31T00:00:00.000Z
+        created: 2026-12-03T16:23:34.317Z
+patch: {}

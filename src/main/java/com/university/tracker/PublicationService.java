@@ -123,24 +123,16 @@ public class PublicationService {
     }
 
     public DashboardStatistics statistics() {
-        List<Publication> publications = repo.findAll();
-        Set<String> researchers = publications.stream()
-                .map(Publication::getAuthors)
+        long publications = repo.count();
+        long citations = repo.sumCitations();
+        long journals = repo.countDistinctJournals();
+        Set<String> researchers = repo.findAllNonBlankAuthors().stream()
                 .filter(authors -> authors != null && !authors.isBlank())
                 .flatMap(authors -> java.util.Arrays.stream(authors.split(",")))
                 .map(String::trim)
                 .filter(author -> !author.isBlank())
                 .collect(Collectors.toSet());
-        long citations = publications.stream()
-                .mapToLong(Publication::getCitations)
-                .sum();
-        long journals = publications.stream()
-                .map(Publication::getJournal)
-                .filter(journal -> journal != null && !journal.isBlank())
-                .map(String::trim)
-                .distinct()
-                .count();
-        return new DashboardStatistics(publications.size(), researchers.size(), citations, journals);
+        return new DashboardStatistics(publications, researchers.size(), citations, journals);
     }
 
     public ImportResult importFromOpenAlex() {
